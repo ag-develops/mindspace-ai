@@ -12,7 +12,6 @@ services:
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: python -m gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
-    healthCheckPath: /api/auth/me/
     envVars:
       - key: DATABASE_URL
         fromDatabase:
