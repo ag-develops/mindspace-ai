@@ -1,0 +1,3 @@
+const BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
+export function getToken(){ return localStorage.getItem('mindspace_token'); }
+export async function api(path, options={}) { const headers={...(options.body?{'Content-Type':'application/json'}:{}),...(getToken()?{Authorization:`Token ${getToken()}`}:{}),...options.headers}; const response=await fetch(`${BASE}${path}`,{...options,headers}); if(!response.ok){const data=await response.json().catch(()=>({detail:'Request failed'}));throw new Error(data.detail||JSON.stringify(data));} if(response.status===204)return null; return response.json(); }
