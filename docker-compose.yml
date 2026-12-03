@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: mindspace
+      POSTGRES_USER: mindspace
+      POSTGRES_PASSWORD: mindspace_dev_only
+    ports: ["5432:5432"]
+    volumes: ["mindspace_pg:/var/lib/postgresql/data"]
+  backend:
+    build: ./backend
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://mindspace:mindspace_dev_only@db:5432/mindspace
+    ports: ["8000:8000"]
+    depends_on: [db]
+  frontend:
+    build: ./frontend
+    ports: ["5173:5173"]
+    depends_on: [backend]
+volumes:
+  mindspace_pg:
